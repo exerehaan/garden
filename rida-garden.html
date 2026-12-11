@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little garden for Rida</title>
+<meta name="claude:search" content="A tappable flower garden made for Rida. Each tap blooms a flower and shows a kind note, with two cats, Yahya and Hoorain, keeping her company.">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#dcebf2;--ink:#243b35;--grass:#9cc29a;--cat:#3d3550;--cat2:#c98f5a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#17233a;--ink:#eef3e6;--grass:#2f5446;--cat:#b9aedb;color-scheme:dark}}
+:root[data-theme="dark"]{--sky:#17233a;--ink:#eef3e6;--grass:#2f5446;--cat:#b9aedb;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--sky);color:var(--ink);font-family:Gaegu,cursive;display:flex;flex-direction:column;text-align:center}
+h1{font-size:2.2rem;margin:24px 16px 4px}
+#note{font-size:1.45rem;line-height:1.35;max-width:22em;margin:8px auto;padding:0 20px;min-height:6.8em}
+#garden{flex:1;min-height:260px;position:relative;background:linear-gradient(transparent 55%,var(--grass) 55%)}
+.f{position:absolute;bottom:0;width:20%;height:100%;border:0;background:none;padding:0;cursor:pointer}
+.f i{position:absolute;bottom:22%;left:50%;width:4px;height:var(--h);background:#4f8a5b}
+.f b{position:absolute;left:50%;bottom:calc(22% + var(--h));width:18px;height:18px;margin:0 0 -9px -9px;border-radius:50%;background:var(--c);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.f.on b{transform:scale(1.2);background:#f6c945;box-shadow:0 -19px var(--c),18px -6px var(--c),11px 15px var(--c),-11px 15px var(--c),-18px -6px var(--c)}
+.cats{display:flex;justify-content:space-around;background:var(--grass);padding:0 0 16px;font-size:1.2rem}
+svg{width:72px;height:64px;display:block;margin:auto}
+@media (prefers-reduced-motion:reduce){.f b{transition:none}}
+</style>
+</head>
+<body>
+<h1>Rida, this garden is yours</h1>
+<p id="note" aria-live="polite">Tap the buds, one at a time. No rush.</p>
+<div id="garden"></div>
+<div class="cats">
+<div><svg viewBox="0 0 72 64" fill="var(--cat)"><path d="M18 8l10 10h16l10-10v24a18 16 0 01-36 0z"/><ellipse cx="36" cy="56" rx="24" ry="8"/><path d="M27 31q3-4 6 0M39 31q3-4 6 0" stroke="var(--sky)" stroke-width="2" fill="none"/></svg>Yahya</div>
+<div><svg viewBox="0 0 72 64" fill="var(--cat2)"><path d="M18 8l10 10h16l10-10v24a18 16 0 01-36 0z"/><ellipse cx="36" cy="56" rx="24" ry="8"/><path d="M27 31q3-4 6 0M39 31q3-4 6 0" stroke="#2b1d14" stroke-width="2" fill="none"/></svg>Hoorain</div>
+</div>
+<script>
+const notes=["If I could, I’d bring you every flower you stop to look at.",
+"I really admire the woman you are.",
+"You have a gentle way of making ordinary things feel nicer, like fresh air after rain.",
+"You’re allowed to rest. Being strong doesn’t mean being strong every minute.",
+"I’m always cheering for you. Yahya and Hoorain are in charge of cuddles."];
+const colors=["#e8718d","#9b7fd4","#f08a4b","#5b8fd9","#d9578f"],h=[90,140,110,155,100];
+notes.forEach((t,n)=>{const b=document.createElement("button");b.className="f";b.setAttribute("aria-label","Bloom flower "+(n+1));
+b.style.cssText=`left:${n*20}%;--c:${colors[n]};--h:${h[n]}px`;b.innerHTML="<i></i><b></b>";
+b.onclick=()=>{b.classList.add("on");document.getElementById("note").textContent=t};
+document.getElementById("garden").appendChild(b)});
+</script>
+</body>
+</html>
